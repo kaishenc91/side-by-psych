@@ -67,3 +67,18 @@
 .enquiry-form fieldset{border:0;padding:0;margin:0;min-width:0}
 .enquiry-form fieldset:disabled{opacity:.6}
 .enquiry-form fieldset:disabled button{cursor:not-allowed}
+
+/* A quiet glimpse of the centre before a first visit. */
+.arrival-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.arrival-photo{min-width:0;margin:0}
+.arrival-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
+.arrival-photo figcaption{margin-top:10px;font-size:.875rem;line-height:1.5;color:var(--muted)}
+.space-glimpses{margin-top:36px}
+.space-glimpses h3{margin:0 0 16px;font-size:.9375rem;line-height:1.5;letter-spacing:-.01em}
+.space-glimpses .arrival-gallery{gap:16px}
+.space-glimpses .arrival-photo img{border-radius:16px}
+@media(max-width:520px){
+  .arrival-gallery{grid-template-columns:1fr;gap:24px}
+  .arrival-photo--detail img{aspect-ratio:3/1}
+  .space-glimpses{margin-top:32px}
+}
