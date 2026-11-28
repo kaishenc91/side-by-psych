@@ -82,3 +82,19 @@
   .arrival-photo--detail img{aspect-ratio:3/1}
   .space-glimpses{margin-top:32px}
 }
+
+
+/* Clear session details beside the first enquiry action. */
+.session-at-a-glance{margin:20px auto 0;color:var(--muted);font-size:.9375rem;line-height:1.65}
+.session-at-a-glance p{margin:0!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important}
+.session-at-a-glance p+p{margin-top:4px!important}
+.session-at-a-glance a{color:var(--accent);text-decoration:underline;text-decoration-color:#b7a695;text-underline-offset:3px}
+.session-at-a-glance strong{color:var(--ink);font-weight:650}
+.session-at-a-glance span{white-space:nowrap}
+.hero .session-at-a-glance+.actions,.zh-hero .session-at-a-glance+.actions,.detail-hero .session-at-a-glance+.actions{margin-top:20px}
+.zh-page .service .text-link{display:inline-block;margin-top:18px;font-size:.9375rem;line-height:1.6}
+.detail-photo img[src*="room-hero-20261023-angled-v2"]{object-position:center 58%}
+@media(max-width:520px){
+  .session-at-a-glance{font-size:.8125rem;margin-top:16px;line-height:1.6}
+  .hero .actions>.button,.zh-hero .actions>.button,.detail-hero .actions>.button{max-width:100%;padding-inline:20px;line-height:1.45;text-align:center}
+}
