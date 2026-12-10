@@ -98,3 +98,44 @@
   .session-at-a-glance{font-size:.8125rem;margin-top:16px;line-height:1.6}
   .hero .actions>.button,.zh-hero .actions>.button,.detail-hero .actions>.button{max-width:100%;padding-inline:20px;line-height:1.45;text-align:center}
 }
+
+/* Session fees and optional packages */
+.practice-fees {
+  width: min(740px, calc(100% - 40px));
+  margin: auto;
+  line-height: 1.6;
+}
+.zh-page .practice-fees { width: min(740px, calc(100% - 24px)); }
+.practice-fees p { margin: 18px 0; color: var(--muted); }
+.session-rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.session-rates > div, .package-options {
+  background: white;
+  border: 1px solid #dfd9d1;
+  border-radius: 16px;
+  padding: clamp(12px, 3vw, 24px);
+}
+.session-rates strong {
+  display: block;
+  font-size: clamp(24px, 5vw, 38px);
+  letter-spacing: -.04em;
+}
+.practice-fees .button { max-width: 100%; text-align: center; white-space: normal; }
+.package-options { margin-top: 24px; }
+.package-options summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.package-options table { width: 100%; border-collapse: collapse; font-size: clamp(14px, 2vw, 17px); }
+.package-options th, .package-options td {
+  text-align: left;
+  padding: 12px 3px;
+  border-bottom: 1px solid #e8e3dc;
+}
+.package-options small { display: block; color: var(--muted); }
+.package-options p:last-child { margin-bottom: 0; }
+@media (max-width: 480px) {
+  .session-rates > div { font-size: .9rem; }
+  .practice-fees .button { padding-inline: 14px; }
+}
