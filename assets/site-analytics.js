@@ -22,7 +22,8 @@
   } catch { /* Preview hosts are still excluded below. */ }
   const isProduction = window.location.protocol === "https:" &&
     ["sidebypsych.com", "www.sidebypsych.com"].includes(window.location.hostname);
-  const excluded = !isProduction || readStorage(exclusionKey) === "1";
+  const excluded = !isProduction || window.location.pathname === "/privacy.html" ||
+    params.get("sbp_internal") === "1" || readStorage(exclusionKey) === "1";
   // Only public information pages can load measurement, never clinical tools.
   const pages = {
     "/": "Home",
@@ -38,7 +39,7 @@
   const labels = isMandarin
     ? {
         title: "网站统计，由您选择",
-        body: "可选择统计浏览及联系按钮点击，或同时衡量广告成效。不传送表格答案或临床资料。",
+        body: "您可以允许我们统计网站浏览和预约按钮的点击次数，也可以同时允许我们了解广告成效。统计不包括消息内容。",
         all: "统计与广告成效",
         allow: "仅网站统计",
         decline: "不允许",
@@ -47,7 +48,7 @@
       }
     : {
         title: "Your privacy choices",
-        body: "Optional statistics count visits and contact-button taps, with a separate choice for ad measurement. No form answers or clinical details.",
+        body: "You can allow us to count visits and taps on enquiry links. Ad measurement is optional. We never track your messages.",
         all: "Analytics + ads",
         allow: "Analytics only",
         decline: "No thanks",
@@ -191,11 +192,11 @@
     });
   };
   let lastContact = 0;
-  const recordContact = (channel, eventName = "contact_click") => {
+  const recordContact = (channel) => {
     if (excluded || (lastContact && Date.now() - lastContact < 1500)) return;
     if (!["analytics", "all"].includes(getConsent()) || typeof window.gtag !== "function") return;
     lastContact = Date.now();
-    recordEvent(eventName, { contact_channel: channel });
+    recordEvent("contact_click", { contact_channel: channel });
     // This existing Ads action measures intent, never a confirmed enquiry.
     if (getConsent() !== "all") return;
     window.gtag("event", "conversion", {
@@ -208,17 +209,15 @@
     const link = event.target.closest?.("a");
     if (!link) return;
     const href = link.getAttribute("href") || "";
-    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) recordContact("whatsapp");
-    else if (href.startsWith("mailto:")) recordContact("email");
-    else if (href.startsWith("tel:")) recordContact("phone");
+    // Only the clinic's explicitly marked enquiry links. No receipts or administration.
+    if (link.hasAttribute("data-enquiry")) {
+      if (href === "https://wa.me/601111123703") recordContact("whatsapp");
+      else if (href === "mailto:hello@sidebypsych.com") recordContact("email");
+      else if (href === "tel:+601111123703") recordContact("phone");
+    }
     if (link.hasAttribute("hreflang") || link.classList.contains("language-link")) {
       recordEvent("language_switch", { destination_language: href.includes("mandarin") ? "zh-Hans-MY" : "en-MY" });
     }
-  });
-  document.addEventListener("submit", (event) => {
-    if (!["enquiryForm", "enquiry-form"].includes(event.target?.id) || !event.target.checkValidity()) return;
-    // A draft opening in another app cannot confirm message delivery.
-    recordContact((event.submitter?.dataset?.send || event.submitter?.value) === "email" ? "email" : "whatsapp", "enquiry_draft_open");
   });
 
   const addBannerStyles = () => {
